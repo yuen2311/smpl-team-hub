@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SMPL ERP rules
+- Roles live in public.user_roles (enum app_role: admin, sales, purchasing, warehouse, finance); profiles hold only full_name and email. Why: avoids privilege escalation.
+- Public sign-up is disabled; staff accounts are created by admins. Why: internal staff-only tool.
+- Signed-in pages live under src/routes/_authenticated/ (ssr:false gate); sidebar items are defined in src/lib/nav.ts. Why: one place for nav and auth gating.
