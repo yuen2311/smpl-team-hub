@@ -33,3 +33,4 @@ use the editor.
 - Roles live in public.user_roles (enum app_role: admin, sales, purchasing, warehouse, finance); profiles hold only full_name and email. Why: avoids privilege escalation.
 - Public sign-up is disabled; staff accounts are created by admins. Why: internal staff-only tool.
 - Signed-in pages live under src/routes/_authenticated/ (ssr:false gate); sidebar items are defined in src/lib/nav.ts. Why: one place for nav and auth gating.
+- Stock on hand = sum of public.stock_movements per product (view product_stock); a BEFORE INSERT trigger blocks negative stock, requires adjustment reasons and stamps the user. Movements are insert-only. Why: history always consistent.

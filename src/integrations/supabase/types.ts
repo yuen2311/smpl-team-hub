@@ -22,6 +22,7 @@ export type Database = {
           is_live: boolean
           name: string
           product_type: string
+          reorder_level: number
           sales_price: number
           size: string
           sku: string
@@ -35,6 +36,7 @@ export type Database = {
           is_live?: boolean
           name: string
           product_type: string
+          reorder_level?: number
           sales_price: number
           size: string
           sku: string
@@ -47,6 +49,7 @@ export type Database = {
           is_live?: boolean
           name?: string
           product_type?: string
+          reorder_level?: number
           sales_price?: number
           size?: string
           sku?: string
@@ -73,6 +76,55 @@ export type Database = {
         }
         Relationships: []
       }
+      stock_movements: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          created_by_name: string
+          id: string
+          movement_type: string
+          note: string
+          product_id: string
+          quantity: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          created_by_name?: string
+          id?: string
+          movement_type: string
+          note?: string
+          product_id: string
+          quantity: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          created_by_name?: string
+          id?: string
+          movement_type?: string
+          note?: string
+          product_id?: string
+          quantity?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "product_stock"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_movements_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -94,7 +146,37 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      product_stock: {
+        Row: {
+          colour: string | null
+          id: string | null
+          name: string | null
+          on_hand: number | null
+          reorder_level: number | null
+          size: string | null
+          sku: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          colour?: string | null
+          id?: string | null
+          name?: string | null
+          on_hand?: never
+          reorder_level?: number | null
+          size?: string | null
+          sku?: string | null
+        }
+        Update: {
+          colour?: string | null
+          id?: string | null
+          name?: string | null
+          on_hand?: never
+          reorder_level?: number | null
+          size?: string | null
+          sku?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
