@@ -14,6 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
+      products: {
+        Row: {
+          colour: string
+          created_at: string
+          id: string
+          is_live: boolean
+          name: string
+          product_type: string
+          sales_price: number
+          size: string
+          sku: string
+          supplier_cost: number
+        }
+        ComputedFields: never
+        Insert: {
+          colour: string
+          created_at?: string
+          id?: string
+          is_live?: boolean
+          name: string
+          product_type: string
+          sales_price: number
+          size: string
+          sku: string
+          supplier_cost: number
+        }
+        Update: {
+          colour?: string
+          created_at?: string
+          id?: string
+          is_live?: boolean
+          name?: string
+          product_type?: string
+          sales_price?: number
+          size?: string
+          sku?: string
+          supplier_cost?: number
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           email: string
