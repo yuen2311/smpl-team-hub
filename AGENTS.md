@@ -34,3 +34,5 @@ use the editor.
 - Public sign-up is disabled; staff accounts are created by admins. Why: internal staff-only tool.
 - Signed-in pages live under src/routes/_authenticated/ (ssr:false gate); sidebar items are defined in src/lib/nav.ts. Why: one place for nav and auth gating.
 - Stock on hand = sum of public.stock_movements per product (view product_stock); a BEFORE INSERT trigger blocks negative stock, requires adjustment reasons and stamps the user. Movements are insert-only. Why: history always consistent.
+- Purchasing writes (requisitions, PO save, PO status changes) go through SECURITY DEFINER RPCs (raise_requisition, save_purchase_order, transition_purchase_order) that enforce roles and the workflow; PO tables are select-only for clients. Why: workflow can't be bypassed from the browser.
+- PO detail lives at /purchase-orders/$poId (separate from /purchasing) so purchasing.tsx stays a leaf page.

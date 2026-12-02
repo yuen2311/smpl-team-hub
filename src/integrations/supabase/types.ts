@@ -76,6 +76,202 @@ export type Database = {
         }
         Relationships: []
       }
+      purchase_order_history: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_name: string
+          created_at: string
+          id: string
+          note: string
+          purchase_order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_name?: string
+          created_at?: string
+          id?: string
+          note?: string
+          purchase_order_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_name?: string
+          created_at?: string
+          id?: string
+          note?: string
+          purchase_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_order_history_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_order_lines: {
+        Row: {
+          id: string
+          product_id: string
+          purchase_order_id: string
+          quantity: number
+          received_quantity: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          product_id: string
+          purchase_order_id: string
+          quantity: number
+          received_quantity?: number
+          unit_price: number
+        }
+        Update: {
+          id?: string
+          product_id?: string
+          purchase_order_id?: string
+          quantity?: number
+          received_quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_order_lines_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "product_stock"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_lines_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_order_lines_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_orders: {
+        Row: {
+          created_at: string
+          decline_reason: string | null
+          expected_delivery: string
+          id: string
+          order_date: string
+          po_number: string
+          raised_by: string | null
+          raised_by_name: string
+          status: string
+          supplier_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decline_reason?: string | null
+          expected_delivery: string
+          id?: string
+          order_date?: string
+          po_number?: string
+          raised_by?: string | null
+          raised_by_name?: string
+          status?: string
+          supplier_id: string
+        }
+        Update: {
+          created_at?: string
+          decline_reason?: string | null
+          expected_delivery?: string
+          id?: string
+          order_date?: string
+          po_number?: string
+          raised_by?: string | null
+          raised_by_name?: string
+          status?: string
+          supplier_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_orders_supplier_id_fkey"
+            columns: ["supplier_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_requisitions: {
+        Row: {
+          created_at: string
+          id: string
+          pr_number: string
+          product_id: string
+          purchase_order_id: string | null
+          quantity: number
+          requested_by: string | null
+          requested_by_name: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          pr_number?: string
+          product_id: string
+          purchase_order_id?: string | null
+          quantity: number
+          requested_by?: string | null
+          requested_by_name?: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          pr_number?: string
+          product_id?: string
+          purchase_order_id?: string | null
+          quantity?: number
+          requested_by?: string | null
+          requested_by_name?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_requisitions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "product_stock"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requisitions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_requisitions_purchase_order_id_fkey"
+            columns: ["purchase_order_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       stock_movements: {
         Row: {
           created_at: string
@@ -124,6 +320,43 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      suppliers: {
+        Row: {
+          country: string
+          created_at: string
+          id: string
+          is_active: boolean
+          lead_time_days: number
+          main_fabric: string
+          moq: number
+          name: string
+          payment_terms: string
+        }
+        ComputedFields: never
+        Insert: {
+          country: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          lead_time_days: number
+          main_fabric?: string
+          moq?: number
+          name: string
+          payment_terms?: string
+        }
+        Update: {
+          country?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          lead_time_days?: number
+          main_fabric?: string
+          moq?: number
+          name?: string
+          payment_terms?: string
+        }
+        Relationships: []
       }
       user_roles: {
         Row: {
@@ -179,12 +412,33 @@ export type Database = {
       }
     }
     Functions: {
+      actor_name: { Args: { _uid: string }; Returns: string }
+      can_purchase: { Args: { _uid: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      raise_requisition: {
+        Args: { _product_id: string; _quantity: number }
+        Returns: string
+      }
+      save_purchase_order: {
+        Args: {
+          _expected_delivery: string
+          _id: string
+          _lines: Json
+          _order_date: string
+          _requisition_id?: string
+          _supplier_id: string
+        }
+        Returns: string
+      }
+      transition_purchase_order: {
+        Args: { _action: string; _id: string; _reason?: string }
+        Returns: undefined
       }
     }
     Enums: {
